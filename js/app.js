@@ -23,7 +23,7 @@ function splashLoadVersion() {
     function normalizeVersion(raw) {
         var v = String(raw || '').trim();
 
-        // Support JSON: {"version":"3.0.1"}
+        // Support JSON: {"version":"3.3.0"}
         try {
             var parsed = JSON.parse(v);
             if (parsed && parsed.version) v = String(parsed.version).trim();
@@ -39,10 +39,10 @@ function splashLoadVersion() {
 
     function applyVersion(v) {
         if (!v) {
-            versionEl.textContent = 'الإصدار v3.0.1';
+            versionEl.textContent = 'الإصدار v3.3.0'; // fallback
             return;
         }
-        // "الإصدار v3.0.1" — same Arabic numerals, RTL handled by CSS
+        // "الإصدار v3.3.0" — same Arabic numerals, RTL handled by CSS
         versionEl.textContent = 'الإصدار v' + v;
     }
 
@@ -206,15 +206,6 @@ function checkResponsive() {
     if (w >= 1024) {
         if (s) s.style.display = 'flex';
         if (b) b.style.display = 'none';
-    } else if (w >= 768) {
-        if (s) s.style.display = 'flex';
-        if (b) b.style.display = 'none';
-    } else if (w >= 480) {
-        if (s) s.style.display = 'none';
-        if (b) b.style.display = 'flex';
-    } else if (w >= 320) {
-        if (s) s.style.display = 'none';
-        if (b) b.style.display = 'flex';
     } else {
         if (s) s.style.display = 'none';
         if (b) b.style.display = 'flex';

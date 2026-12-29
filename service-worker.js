@@ -1,228 +1,177 @@
 /**
- * Developer: Mohammed Al-Baqer
- * Website: https://wsl-iq.github.io/teaafi/
- * Copyright (c) 2026 Mohammed Al-Baqer
- * Folder : Taafi
- * File   : service-worker.js
- * Type: JavaScript
+ * Taeafi Service Worker — Full Offline App Shell Caching
  */
+const CACHE_NAME = 'taeafi-offline-v3.3.5';
 
-const CACHE_NAME = 'taafi-app-v3.1.2';
-const DYNAMIC_CACHE = 'taafi-dynamic-v1';
-const STATIC_ASSETS = [
-  '/',
-
-  // HTML
-  '/index.html',
-
-  // CSS
-  '/css/variables.css',
-  '/css/reset.css',
-  '/css/typography.css',
-  '/css/components.css',
-  '/css/mobile.css',
-  '/css/tablet.css',
-  '/css/desktop.css',
-  '/css/utilities.css',
-  '/css/themes.css',
-  '/css/welcome.css',
-  '/css/quick-actions.css',
-  '/css/xp-bar.css',
-  '/css/multi-habit.css',
-  '/css/tasbih.css',
-  '/css/menstrual-cycle-women.css',
-  '/css/hormonal-wellness-men.css',
-  '/css/liquid-glass.css',
-
-  // JavaScript
-  //js
-  '/js/app.js',
-  '/js/storage.js',
-  '/js/router.js',
-  '/js/notifications.js',
-  '/js/permissions.js',
-  '/js/counter.js',
-  '/js/app-lock.js',
-  '/js/backup.js',
-  '/js/optimization.js',
-  '/js/search.js',
-  '/js/smart-notifications.js',
-  '/js/themes.js',
-  '/js/xp-system.js',
-  '/js/data-update-manager.js',
-  '/js/user-manager.js',
-  '/js/habit-controls.js',
-  '/js/multi-habit-recovery.js',
-  '/js/quick-actions.js',
-  '/js/xp-bar.js',
-
-  // data
-  '/data/content.js',
-  '/data/adhkar.js',
-  '/data/achievements.js',
-  '/data/challenges.js',
-  '/data/duas.js',
-  '/data/food-conflicts.js',
-  '/data/nutrition.js',
-  '/data/exercises.js',
-  '/data/relapse-analysis.js',
-  
-  // pages
-  '/pages/welcome.js',
-  '/pages/home.js',
-  '/pages/habits.js',
-  '/pages/habit-detail.js',
-  '/pages/spiritual.js',
-  '/pages/recovery.js',
-  '/pages/settings.js',
-  '/pages/tasbih.js',
-  '/pages/journal.js',
-  '/pages/leaderboard.js',
-  '/pages/quiz.js',
-  '/pages/stats.js',
-  '/pages/challenge-game.js',
-  '/pages/duas.js',
-  '/pages/policies.js',
-  '/pages/prayer-box.js',
-  '/pages/calendar.js',
-  '/pages/food-conflicts.js',
-  '/pages/nutrition.js',
-  '/pages/exercises.js',
-  '/pages/Forgetfulness.js',
-  '/pages/habit-deep-dive.js',
-  '/pages/Forgetfulness.js',
-  '/pages/21-day.js',
-  '/pages/menstrual-cycle-women.js',
-  '/pages/hormonal-wellness-men.js',
-
-  // json
-  '/manifest.json',
-
-  // python
-  '/Application.py',
-
-  // C/C++
-  '/wasm/optimization.c',
-  '/wasm/optmization.cpp',
-  '/wasm/CMakeList.txt',
-
-  // Batchfile
-  '/wasm/bulid.bat',
-
-  // Bash sheel script
-  '/wasm/bulid.sh',
-
-  // other
-  '/version.txt',
-  '/wasm/optmization.wasm',
-  '/wasm/optmization.wat',
+const APP_SHELL = [
+    './',
+    './index.html',
+    './offline.html',
+    './manifest.json',
+    './version.txt',
+    './assets/icons/icon-192.png',
+    './assets/icons/icon-512.png',
+    './css/variables.css',
+    './css/reset.css',
+    './css/typography.css',
+    './css/components.css',
+    './css/mobile.css',
+    './css/tablet.css',
+    './css/desktop.css',
+    './css/utilities.css',
+    './css/themes.css',
+    './css/multi-habit.css',
+    './css/welcome.css',
+    './css/quick-actions.css',
+    './css/xp-bar.css',
+    './css/tasbih.css',
+    './css/menstrual-cycle-women.css',
+    './css/hormonal-wellness-men.css',
+    './css/v33-features.css',
+    './data/content.js',
+    './data/adhkar.js',
+    './data/achievements.js',
+    './data/challenges.js',
+    './data/duas.js',
+    './data/nutrition.js',
+    './data/exercises.js',
+    './data/food-conflicts.js',
+    './data/relapse-analysis.js',
+    './js/storage.js',
+    './js/data-update-manager.js',
+    './js/permissions.js',
+    './js/notifications.js',
+    './js/counter.js',
+    './js/router.js',
+    './js/multi-habit-recovery.js',
+    './js/habit-controls.js',
+    './js/smart-notifications.js',
+    './js/search.js',
+    './js/backup.js',
+    './js/quick-actions.js',
+    './js/app-lock.js',
+    './js/themes.js',
+    './js/xp-system.js',
+    './js/xp-bar.js',
+    './js/user-manager.js',
+    './js/optimization.js',
+    './js/app.js',
+    './pages/welcome.js',
+    './pages/home.js',
+    './pages/Forgetfulness.js',
+    './pages/habits.js',
+    './pages/habit-deep-dive.js',
+    './pages/habit-detail.js',
+    './pages/spiritual.js',
+    './pages/tasbih.js',
+    './pages/recovery.js',
+    './pages/policies.js',
+    './pages/settings.js',
+    './pages/menstrual-cycle-women.js',
+    './pages/hormonal-wellness-men.js',
+    './pages/stats.js',
+    './pages/quiz.js',
+    './pages/duas.js',
+    './pages/leaderboard.js',
+    './pages/journal.js',
+    './pages/challenge-game.js',
+    './pages/prayer-box.js',
+    './pages/calendar.js',
+    './pages/nutrition.js',
+    './pages/exercises.js',
+    './pages/food-conflicts.js',
+    './pages/relapse-analysis.js',
+    './pages/21-day.js',
+    './pages/savings.js',
+    './pages/emergency-plan.js',
+    './pages/urge-tracker.js',
+    './pages/certificates.js',
+    './pages/wellness-tracker.js',
+    './pages/report.js',
+    './pages/evening-review.js',
+    './pages/alternative-habits.js',
+    './pages/customize-home.js'
 ];
 
-// Install Service Worker
-self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => {
-        console.log('Caching static assets');
-        return cache.addAll(STATIC_ASSETS);
-      })
-      .then(() => self.skipWaiting())
-  );
+self.addEventListener('install', (event) => {
+    event.waitUntil(
+        caches.open(CACHE_NAME).then((cache) => {
+            return Promise.allSettled(
+                APP_SHELL.map((url) =>
+                    fetch(url, { cache: 'reload', credentials: 'same-origin' })
+                        .then((res) => {
+                            if (!res || !res.ok) return null;
+                            const ct = (res.headers.get('content-type') || '').toLowerCase();
+                            if ((url.endsWith('.js') || url.endsWith('.css')) && ct.includes('text/html')) {
+                                return null;
+                            }
+                            return cache.put(url, res);
+                        })
+                        .catch(() => null)
+                )
+            );
+        }).then(() => self.skipWaiting())
+    );
 });
 
-// Activate Service Worker
-self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys().then(cacheNames => {
-      return Promise.all(
-        cacheNames
-          .filter(name => name !== CACHE_NAME && name !== DYNAMIC_CACHE)
-          .map(name => caches.delete(name))
-      );
-    }).then(() => self.clients.claim())
-  );
+self.addEventListener('activate', (event) => {
+    event.waitUntil(
+        caches.keys().then((keys) =>
+            Promise.all(
+                keys
+                    .filter((key) => key !== CACHE_NAME)
+                    .map((key) => caches.delete(key))
+            )
+        ).then(() => self.clients.claim())
+    );
 });
 
-// Fetch Strategy: Cache First, then Network
-self.addEventListener('fetch', event => {
-  event.respondWith(
-    caches.match(event.request)
-      .then(cachedResponse => {
-        if (cachedResponse) {
-          return cachedResponse;
-        }
-        
-        return fetch(event.request)
-          .then(response => {
-            // Cache dynamic content
-            if (response.status === 200) {
-              const responseClone = response.clone();
-              caches.open(DYNAMIC_CACHE)
-                .then(cache => cache.put(event.request, responseClone));
-            }
-            return response;
-          })
-          .catch(() => {
-            // Return offline page if available
-            if (event.request.headers.get('accept').includes('text/html')) {
-              return caches.match('offline.html');
-            }
-          });
-      })
-  );
-});
+self.addEventListener('fetch', (event) => {
+    const req = event.request;
+    if (req.method !== 'GET') return;
 
-// Push Notification
-self.addEventListener('push', event => {
-  let data = {
-    title: 'تعافي',
-    body: 'تذكير من تطبيق تعافي',
-    icon: 'icon.png',
-    badge: 'icon.png'
-  };
-  
-  if (event.data) {
-    try {
-      data = { ...data, ...JSON.parse(event.data.text()) };
-    } catch (e) {
-      data.body = event.data.text();
+    const url = new URL(req.url);
+    if (url.origin !== self.location.origin) {
+        return;
     }
-  }
-  
-  const options = {
-    body: data.body,
-    icon: data.icon,
-    badge: data.badge,
-    vibrate: [200, 100, 200],
-    tag: 'taafi-notification',
-    renotify: true,
-    requireInteraction: false,
-    data: {
-      url: data.url || '/'
-    }
-  };
-  
-  event.waitUntil(
-    self.registration.showNotification(data.title, options)
-  );
-});
 
-// Notification Click
-self.addEventListener('notificationclick', event => {
-  event.notification.close();
-  event.waitUntil(
-    clients.matchAll({ type: 'window' })
-      .then(clientList => {
-        // If a window is already open, focus it
-        for (const client of clientList) {
-          if (client.url === '/' && 'focus' in client) {
-            return client.focus();
-          }
-        }
-        // Otherwise open a new window
-        if (clients.openWindow) {
-          return clients.openWindow('/');
-        }
-      })
-  );
+    if (req.mode === 'navigate') {
+        event.respondWith(
+            fetch(req)
+                .then((res) => {
+                    if (res && res.ok) {
+                        const copy = res.clone();
+                        caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+                    }
+                    return res;
+                })
+                .catch(async () => {
+                    const cached = await caches.match('./index.html');
+                    return cached || caches.match('./offline.html') || new Response('Offline', { status: 503 });
+                })
+        );
+        return;
+    }
+
+    const isCodeAsset = url.pathname.endsWith('.js') || url.pathname.endsWith('.css');
+
+    // Network-first for same-origin app assets so updates apply immediately,
+    // with safe offline fallback to cached copies (never returning HTML for JS/CSS).
+    event.respondWith(
+        fetch(req)
+            .then((res) => {
+                if (res && res.status === 200) {
+                    const ct = (res.headers.get('content-type') || '').toLowerCase();
+                    if (!isCodeAsset || !ct.includes('text/html')) {
+                        const copy = res.clone();
+                        caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+                    }
+                }
+                return res;
+            })
+            .catch(async () => {
+                const cached = await caches.match(req, { ignoreSearch: true });
+                return cached || new Response('', { status: 503, statusText: 'Offline' });
+            })
+    );
 });

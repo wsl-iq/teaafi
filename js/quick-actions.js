@@ -17,87 +17,9 @@ var QuickActions = {
     _routeHandler: null,
     _lastScrollY: 0,
 
-    /*
-     * LIQUID GLASS SVG FILTER BUILDER
-     * Builds a real displacement map for each element shape.
-     * The filter ID must be referenced from CSS via url(#id).
-     * */
-
-    _buildDisplacementSVG: function (filterId, width, height, radius) {
-        var border = Math.min(width, height) * 0.12;
-
-        // Displacement map: red gradient left→right, blue top→bottom
-        // blended with "difference", then blocked out with a blurred inset rect.
-        var svgMap =
-            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + width + ' ' + height + '">' +
-                '<defs>' +
-                    '<linearGradient id="red" x1="100%" y1="0%" x2="0%" y2="0%">' +
-                        '<stop offset="0%" stop-color="#000"/>' +
-                        '<stop offset="100%" stop-color="red"/>' +
-                    '</linearGradient>' +
-                    '<linearGradient id="blue" x1="0%" y1="0%" x2="0%" y2="100%">' +
-                        '<stop offset="0%" stop-color="#000"/>' +
-                        '<stop offset="100%" stop-color="blue"/>' +
-                    '</linearGradient>' +
-                '</defs>' +
-                '<rect x="0" y="0" width="' + width + '" height="' + height + '" fill="black"/>' +
-                '<rect x="0" y="0" width="' + width + '" height="' + height + '" rx="' + radius + '" fill="url(#red)"/>' +
-                '<rect x="0" y="0" width="' + width + '" height="' + height + '" rx="' + radius + '" fill="url(#blue)" style="mix-blend-mode: difference"/>' +
-                '<rect x="' + border + '" y="' + border + '" ' +
-                      'width="' + (width - border * 2) + '" ' +
-                      'height="' + (height - border * 2) + '" ' +
-                      'rx="' + radius + '" fill="hsl(0 0% 50% / 0.93)" ' +
-                      'style="filter:blur(11px)"/>' +
-            '</svg>';
-
-        var dataUri = 'data:image/svg+xml,' + encodeURIComponent(svgMap);
-
-        var filterSvg =
-            '<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">' +
-                '<defs>' +
-                    '<filter id="' + filterId + '" color-interpolation-filters="sRGB">' +
-                        '<feImage x="0" y="0" width="100%" height="100%" result="map" href="' + dataUri + '"/>' +
-                        '<feDisplacementMap in="SourceGraphic" in2="map" xChannelSelector="R" yChannelSelector="G" scale="60" result="dispRed"/>' +
-                        '<feDisplacementMap in="SourceGraphic" in2="map" xChannelSelector="R" yChannelSelector="G" scale="50" result="dispRed"/>' +
-                        '<feColorMatrix in="dispRed" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="red"/>' +
-                        '<feDisplacementMap in="SourceGraphic" in2="map" xChannelSelector="R" yChannelSelector="G" scale="58" result="dispGreen"/>' +
-                        '<feColorMatrix in="dispGreen" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="green"/>' +
-                        '<feDisplacementMap in="SourceGraphic" in2="map" xChannelSelector="R" yChannelSelector="G" scale="68" result="dispBlue"/>' +
-                        '<feColorMatrix in="dispBlue" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="blue"/>' +
-                        '<feBlend in="red" in2="green" mode="screen" result="rg"/>' +
-                        '<feBlend in="rg" in2="blue" mode="screen" result="output"/>' +
-                        '<feGaussianBlur in="output" stdDeviation="0.5"/>' +
-                                            '<feGaussianBlur in="output" stdDeviation="0.4"/>' +
-                    '</filter>' +
-                '</defs>' +
-            '</svg>';
-
-        var wrapper = document.createElement('div');
-        wrapper.innerHTML = filterSvg;
-        document.body.appendChild(wrapper.firstElementChild);
-    },
-
-    _ensureLiquidFilters: function () {
-        // Fab: 56x56, radius 28 (circle)
-        if (!document.getElementById('liquid-glass-filter-fab-svg')) {
-            var fabWrap = document.createElement('div');
-            fabWrap.id = 'liquid-glass-filter-fab-svg';
-            this._buildDisplacementSVG('liquid-glass-filter-fab', 56, 56, 28);
-            var fabSvg = document.querySelector('filter#liquid-glass-filter-fab');
-            // no-op: the builder appends directly
-        }
-        // Pill: 300x56, radius 28 (representative)
-        if (!document.querySelector('filter#liquid-glass-filter-pill')) {
-            this._buildDisplacementSVG('liquid-glass-filter-pill', 300, 56, 28);
-        }
-    },
-
     /* INITIALIZATION */
     init: function () {
         var self = this;
-
-        // Build the SVG filters FIRST (before any styles apply)
-        this._ensureLiquidFilters();
 
         // Create overlay
         this.overlay = document.createElement('div');
@@ -460,7 +382,7 @@ var QuickActions = {
 
         if (typeof RecoveryCounter !== 'undefined' &&
             typeof RecoveryCounter.addRelapse === 'function') {
-            if (confirm('هل تريد تسجيل انتكاسة؟')) {
+            var doRelapse = function () {
                 RecoveryCounter.addRelapse();
                 if (typeof showToast === 'function') showToast('تم تسجيل الانتكاسة');
                 if (typeof renderRecoveryPage === 'function' &&
@@ -468,6 +390,17 @@ var QuickActions = {
                     Router.getCurrentPage() === 'recovery') {
                     renderRecoveryPage();
                 }
+            };
+            if (typeof window.taeafiConfirm === 'function') {
+                window.taeafiConfirm({
+                    title: 'تسجيل انتكاسة',
+                    message: 'هل تريد تسجيل انتكاسة وتحديث العداد؟',
+                    type: 'warning',
+                    confirmText: 'تسجيل',
+                    cancelText: 'إلغاء'
+                }).then(function (ok) { if (ok) doRelapse(); });
+            } else {
+                doRelapse();
             }
         }
     },
@@ -588,6 +521,19 @@ var QuickActions = {
 
         var randomDua = duas[Math.floor(Math.random() * duas.length)];
         var randomMessage = messages[Math.floor(Math.random() * messages.length)];
+        var userPlan = (typeof TaeafiEmergencyPlan !== 'undefined' && typeof TaeafiEmergencyPlan.getSuggestion === 'function')
+            ? TaeafiEmergencyPlan.getSuggestion()
+            : null;
+        var escLocal = function (t) {
+            return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        };
+        var planHtml = userPlan ? `
+            <div class="emergency-plan-box">
+                <div class="plan-label"><i class="fas fa-shield-alt"></i> خطتك الشخصية المسبقة</div>
+                <div><strong>إذا:</strong> ${escLocal(userPlan.trigger)}</div>
+                <div><strong>فسأفعل:</strong> ${escLocal(userPlan.action)}</div>
+            </div>
+        ` : '';
 
         var modal = document.createElement('div');
         modal.className = 'emergency-modal';
@@ -598,6 +544,7 @@ var QuickActions = {
                 </div>
                 <h2>خذ نفساً</h2>
                 <p>${randomMessage}</p>
+                ${planHtml}
                 <div class="emergency-dua">${randomDua}</div>
                 <div class="emergency-actions">
                     <button class="btn btn-primary" id="emergency-ok">
@@ -605,6 +552,9 @@ var QuickActions = {
                     </button>
                     <button class="btn btn-outline" id="emergency-distract">
                         <i class="fas fa-wind"></i> تمرين تنفس
+                    </button>
+                    <button class="btn btn-outline" id="emergency-urge">
+                        <i class="fas fa-wave-square"></i> تسجيل موجة رغبة
                     </button>
                     <button class="btn btn-outline" id="emergency-close">إغلاق</button>
                 </div>
@@ -638,6 +588,12 @@ var QuickActions = {
             clearInterval(timerInterval);
             modal.remove();
             if (typeof navigateTo === 'function') navigateTo('breath');
+        });
+
+        modal.querySelector('#emergency-urge').addEventListener('click', function () {
+            clearInterval(timerInterval);
+            modal.remove();
+            if (typeof navigateTo === 'function') navigateTo('urge-tracker');
         });
 
         modal.querySelector('#emergency-close').addEventListener('click', function () {

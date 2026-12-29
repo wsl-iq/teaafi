@@ -96,8 +96,7 @@ var WELCOME_THEMES = [
     { id: 'desert',  name: 'الصحراوي',   icon: 'fa-sun' },
     { id: 'ocean',   name: 'المحيط',     icon: 'fa-water' },
     { id: 'ramadan', name: 'الرمضاني',   icon: 'fa-star-and-crescent' },
-    { id: 'custom',  name: 'مخصص',       icon: 'fa-palette' },
-    // { id: 'liquid', name: 'الزجاج السائل', icon: 'fa-check-circle' } // Hide for page welcome.js, only in settings 
+    { id: 'custom',  name: 'مخصص',       icon: 'fa-palette' }
 ];
 
 /*
@@ -521,19 +520,6 @@ function welcomeSelectTheme(themeId) {
         return;
     }
 
-    /* Liquid Glass — require confirmation */
-    if (themeId === 'liquid') {
-        showLiquidThemeWarning(function () {
-            WelcomeState.data.theme = 'liquid';
-            document.querySelectorAll('.theme-choice').forEach(function (el) {
-                el.classList.remove('selected');
-                if (el.dataset.themeId === 'liquid') el.classList.add('selected');
-            });
-            applyWelcomeThemePreview('liquid');
-        });
-        return;
-    }
-
     /* The Default Themes */
     WelcomeState.data.theme = themeId;
 
@@ -665,13 +651,41 @@ function welcomeHandleBackupFile(event) {
                     window.location.reload();
                 }, 500);
             } else {
-                alert('تعذر تحميل مدير النسخ الاحتياطي');
+                if (typeof window.taeafiAlert === 'function') {
+                    window.taeafiAlert({ title: 'خطأ في التحميل', message: 'تعذر تحميل مدير النسخ الاحتياطي', type: 'warning' });
+                } else if (typeof showToast === 'function') {
+                    showToast('تعذر تحميل مدير النسخ الاحتياطي');
+                }
             }
         } catch (err) {
-            alert('ملف غير صالح — تأكد من أنه ملف نسخة احتياطية صحيح');
+            if (typeof window.taeafiAlert === 'function') {
+                window.taeafiAlert({ title: 'ملف غير صالح', message: 'تأكد من أنه ملف نسخة احتياطية صحيح بصيغة JSON.', type: 'danger' });
+            } else if (typeof showToast === 'function') {
+                showToast('ملف غير صالح — تأكد من أنه ملف نسخة احتياطية صحيح');
+            }
         }
     };
     reader.readAsText(file);
+}
+
+// v3.2.2 — Import from pasted text
+function welcomeImportFromPaste() {
+    var el = document.getElementById('welcome-backup-paste');
+    if (!el) return;
+    var txt = el.value.trim();
+    if (!txt) {
+        if (typeof showToast === 'function') showToast('الصق نص النسخة الاحتياطية أولاً');
+        return;
+    }
+    try {
+        JSON.parse(txt);
+        if (typeof BackupManager !== 'undefined' && typeof BackupManager.importData === 'function') {
+            BackupManager.importData(txt);
+            welcomeCloseImportDialog();
+        }
+    } catch (e) {
+        if (typeof showToast === 'function') showToast('النص ليس بصيغة JSON صالحة');
+    }
 }
 
 /*
@@ -864,66 +878,6 @@ function welcomeReset() {
 
     // Go to step 0
     welcomeGoTo(0, 'back');
-}
-
-/**
- * Show a confirmation warning before applying the Liquid Glass theme
- * on the welcome screen.
- */
-function showLiquidThemeWarning(onConfirm) {
-    var modal = document.createElement('div');
-    modal.className = 'modal-overlay';
-    modal.style.zIndex = '99999';
-    modal.innerHTML = `
-        <div class="modal-container liquid-warning-card">
-
-            <div class="liquid-warning-icon" style="width: 72px; height: 72px; font-size: 32px; margin-bottom: 14px;">
-                <i class="fas fa-triangle-exclamation"></i>
-            </div>
-
-            <h3 class="liquid-warning-title" style="font-size: 18px;">الزجاج السائل ثقيل</h3>
-            <p class="liquid-warning-subtitle">
-                قد يؤثر هذا الثيم على أداء الجهاز.
-            </p>
-
-            <div class="liquid-warning-effects">
-                <ul class="liquid-warning-effects-list">
-                    <li>بطء في الاستجابة والتمرير</li>
-                    <li>ارتفاع حرارة الجهاز</li>
-                    <li>استهلاك أعلى للبطارية</li>
-                </ul>
-            </div>
-
-            <div class="liquid-warning-recommend">
-                <p>
-                    <i class="fas fa-circle-check"></i>
-                    <span>يُنصح به للأجهزة الرائدة فقط. يمكنك تغيير الثيم لاحقاً من الإعدادات.</span>
-                </p>
-            </div>
-
-            <div class="liquid-warning-actions">
-                <button class="btn btn-outline" id="liquid-theme-cancel">اختر غيره</button>
-                <button class="btn btn-warning" id="liquid-theme-confirm">
-                    <i class="fas fa-check"></i>
-                    موافق
-                </button>
-            </div>
-        </div>
-    `;
-    document.body.appendChild(modal);
-
-    modal.querySelector('#liquid-theme-cancel').addEventListener('click', function () {
-        modal.remove();
-    });
-
-    modal.querySelector('#liquid-theme-confirm').addEventListener('click', function () {
-        modal.remove();
-        if (typeof onConfirm === 'function') onConfirm();
-    });
-
-    modal.addEventListener('click', function (e) {
-        if (e.target === modal) modal.remove();
-    });
 }
 
 /*

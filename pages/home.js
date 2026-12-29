@@ -577,8 +577,9 @@ function renderHomePage() {
             </div>
         </div>
         
+        <div id="home-sections-host">
         ${recoveryStats.isActive ? `
-            <div class="counter-card" id="home-recovery-card" onclick="navigateTo('recovery')">
+            <div class="counter-card" id="home-recovery-card" data-home-section="recovery_card" onclick="navigateTo('recovery')">
                 <i class="fas fa-calendar-check" style="font-size: 32px; margin-bottom: 12px;"></i>
                 <h3>رحلة التعافي مستمرة</h3>
                 <div class="counter-value" id="home-counter">${recoveryStats.days}</div>
@@ -600,6 +601,7 @@ function renderHomePage() {
             </div>
         ` : ''}
             
+            <div data-home-section="primary">
             <div class="cards-grid">
                 <div class="card" onclick="navigateTo('habits')">
                     <div class="card-header">
@@ -655,6 +657,134 @@ function renderHomePage() {
 
 
             </div>
+            </div>
+
+            <div data-home-section="v33">
+            <h2 class="section-title" style="margin-top: 32px;">
+                <i class="fas fa-rocket" style="margin-left: 8px; color: var(--primary);"></i>
+                أدوات تعافي المتقدمة
+            </h2>
+            <div class="cards-grid">
+                <div class="card" onclick="navigateTo('savings')">
+                    <div class="card-header">
+                        <div class="card-icon" style="background: #E8F5E9; color: #4CAF50;">
+                            <i class="fas fa-piggy-bank"></i>
+                        </div>
+                        <div>
+                            <h3 class="card-title">حاسبة التوفير</h3>
+                            <p class="text-sm text-secondary">الوقت والمال الموفَّر</p>
+                        </div>
+                    </div>
+                    <p class="card-description">احسب ما وفرته مالاً ووقتاً وضع أهداف ادخار أو صدقة</p>
+                </div>
+
+                <div class="card" onclick="navigateTo('emergency-plan')">
+                    <div class="card-header">
+                        <div class="card-icon" style="background: #E0F2F1; color: #0D6B6E;">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div>
+                            <h3 class="card-title">خطة الطوارئ الشخصية</h3>
+                            <p class="text-sm text-secondary">إذا... فسأفعل...</p>
+                        </div>
+                    </div>
+                    <p class="card-description">جهّز ردة فعلك المسبقة لتظهر تلقائياً عند الطوارئ</p>
+                </div>
+
+                <div class="card" onclick="navigateTo('urge-tracker')">
+                    <div class="card-header">
+                        <div class="card-icon" style="background: #FFF3E0; color: #FF9800;">
+                            <i class="fas fa-wave-square"></i>
+                        </div>
+                        <div>
+                            <h3 class="card-title">متتبّع موجات الرغبة</h3>
+                            <p class="text-sm text-secondary">شدة ومدة وأسباب</p>
+                        </div>
+                    </div>
+                    <p class="card-description">سجّل الموجات وراقب انخفاض شدتها ونسبة مقاومتك</p>
+                </div>
+
+                <div class="card" onclick="navigateTo('certificates')">
+                    <div class="card-header">
+                        <div class="card-icon" style="background: #FFF8E1; color: #F59E0B;">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <div>
+                            <h3 class="card-title">شهادات الإنجاز</h3>
+                            <p class="text-sm text-secondary">بطاقات للمشاركة</p>
+                        </div>
+                    </div>
+                    <p class="card-description">صمّم بطاقة إنجازك كصورة مع خيار إخفاء اسم العادة</p>
+                </div>
+
+                <div class="card" onclick="navigateTo('wellness-tracker')">
+                    <div class="card-header">
+                        <div class="card-icon" style="background: #E3F2FD; color: #2196F3;">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <div>
+                            <h3 class="card-title">النوم والماء والمزاج</h3>
+                            <p class="text-sm text-secondary">علاقتها بالتعافي</p>
+                        </div>
+                    </div>
+                    <p class="card-description">تابع نومك وشرب الماء وحلل ارتباطهما بأيام الثبات</p>
+                </div>
+
+                <div class="card" onclick="navigateTo('report')">
+                    <div class="card-header">
+                        <div class="card-icon" style="background: #E0F2F1; color: #0D6B6E;">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div>
+                            <h3 class="card-title">التقرير الدوري</h3>
+                            <p class="text-sm text-secondary">أسبوعي / شهري PDF</p>
+                        </div>
+                    </div>
+                    <p class="card-description">ملخص شامل قابل للطباعة والحفظ أو النسخ النصي</p>
+                </div>
+
+                <div class="card" onclick="navigateTo('evening-review')">
+                    <div class="card-header">
+                        <div class="card-icon" style="background: #E8EAF6; color: #5C6BC0;">
+                            <i class="fas fa-moon"></i>
+                        </div>
+                        <div>
+                            <h3 class="card-title">مراجعة المساء</h3>
+                            <p class="text-sm text-secondary">3 أسئلة قبل النوم</p>
+                        </div>
+                    </div>
+                    <p class="card-description">ختم يومك بوعي مع ربط تلقائي بمذكراتك اليومية</p>
+                </div>
+
+                <div class="card" onclick="navigateTo('alternative-habits')">
+                    <div class="card-header">
+                        <div class="card-icon" style="background: #E8F5E9; color: #4CAF50;">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        <div>
+                            <h3 class="card-title">العادات البديلة</h3>
+                            <p class="text-sm text-secondary">استبدال إيجابي</p>
+                        </div>
+                    </div>
+                    <p class="card-description">ابنِ عادات نافعة بديلة مع عدّاد التزام وسلسلة أسبوعية</p>
+                </div>
+
+                <div class="card" onclick="navigateTo('customize-home')">
+                    <div class="card-header">
+                        <div class="card-icon" style="background: #F3E5F5; color: #9C27B0;">
+                            <i class="fas fa-sliders-h"></i>
+                        </div>
+                        <div>
+                            <h3 class="card-title">تخصيص الواجهة</h3>
+                            <p class="text-sm text-secondary">ترتيب الرئيسية والشريط</p>
+                        </div>
+                    </div>
+                    <p class="card-description">أخفِ أو رتّب الأقسام واختر اختصارات شريط التنقل</p>
+                </div>
+            </div>
+            </div>
+
+            <div data-home-section="tools">
             <h2 class="section-title" style="margin-top: 32px;">
                 <i class="fas fa-toolbox" style="margin-left: 8px;"></i>
                 أدوات مساعدة
@@ -699,7 +829,9 @@ function renderHomePage() {
                     <p class="card-description">تصدير واستيراد جميع بياناتك بسهولة</p>
                 </div>
             </div>
+            </div>
 
+            <div data-home-section="more">
             <h2 class="section-title" style="margin-top: 32px;">
                 <i class="fas fa-star" style="margin-left: 8px; color: #FFD700;"></i>
                 المزيد
@@ -744,7 +876,9 @@ function renderHomePage() {
                     <p class="card-description">تحدي مكثف لمدة 21 يوم لتقوية إرادتك والتغلب على الإدمان</p>
                 </div>
             </div>
+            </div>
 
+            <div data-home-section="health">
             <h2 class="section-title" style="margin-top:32px;">
                 <i class="fas fa-heartbeat" style="margin-left:8px;color:#4CAF50;"></i>
                 الصحة والرياضة
@@ -789,7 +923,9 @@ function renderHomePage() {
                     <p class="card-description">قائمة الأطعمة التي يجب تجنب تناولها معاً</p>
                 </div>
             </div>
+            </div>
 
+            <div data-home-section="duas">
             <h2 class="section-title" style="margin-top: 32px;">
                 <i class="fas fa-book-open" style="margin-left: 8px; color: #4A148C;"></i>
                 أدعية وزيارات
@@ -821,7 +957,9 @@ function renderHomePage() {
                     <p class="card-description">زيارة عاشوراء، الجامعة، آل ياسين، الأربعين وغيرها</p>
                 </div>
             </div>
+            </div>
 
+            <div data-home-section="interactive">
             <h2 class="section-title" style="margin-top: 32px;">
                 <i class="fas fa-puzzle-piece" style="margin-left: 8px; color: #E91E63;"></i>
                 أدوات تفاعلية
@@ -899,6 +1037,9 @@ function renderHomePage() {
     `;
 
     mainContent.appendChild(container);
+    if (typeof HomeCustomization !== 'undefined' && typeof HomeCustomization.applyHomeLayout === 'function') {
+        HomeCustomization.applyHomeLayout();
+    }
     
     if (dateInterval) clearInterval(dateInterval);
     startDateUpdates();
@@ -971,8 +1112,7 @@ function handleBackup() {
     if (typeof BackupManager !== 'undefined' && typeof BackupManager.showExportDialog === 'function') {
         BackupManager.showExportDialog();
     } else {
-        // copy data from -> backup.js
-        if (confirm('هل تريد تصدير بياناتك؟\n\nسيتم حفظ جميع بياناتك في ملف JSON.')) {
+        var doExport = function () {
             const data = {
                 user: StorageManager.getUser(),
                 recovery: StorageManager.getRecoveryData(),
@@ -986,7 +1126,18 @@ function handleBackup() {
             a.download = 'taeafi-backup-' + new Date().toISOString().split('T')[0] + '.json';
             a.click();
             URL.revokeObjectURL(url);
-            showToast(' تم تصدير البيانات بنجاح');
+            showToast('تم تصدير البيانات بنجاح');
+        };
+        if (typeof window.taeafiConfirm === 'function') {
+            window.taeafiConfirm({
+                title: 'تصدير البيانات',
+                message: 'هل تريد تصدير بياناتك؟ سيتم حفظ جميع بياناتك في ملف JSON.',
+                type: 'info',
+                confirmText: 'تصدير',
+                cancelText: 'إلغاء'
+            }).then(function (ok) { if (ok) doExport(); });
+        } else {
+            doExport();
         }
     }
 }

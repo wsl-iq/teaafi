@@ -156,5 +156,3 @@ class StorageManager {
         console.log('[StorageManager] Reset called');
     }
 }
-
-// StorageManager

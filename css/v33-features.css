@@ -1,0 +1,670 @@
+/**
+ * Developer: Mohammed Al-Baqer
+ * Folder : css
+ * File   : v33-features.css
+ * Type   : CSS — Shared clean solid styles for v3.3 features & print report
+ */
+
+/* ============================================================
+ * SHARED LAYOUT & HEADERS
+ * ============================================================ */
+
+.v33-page {
+    padding-bottom: 32px;
+}
+
+.v33-hero {
+    background: var(--primary-gradient);
+    color: #FFFFFF;
+    border-radius: 20px;
+    padding: 22px 20px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(var(--primary-rgb), 0.25);
+}
+
+.v33-hero h2 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    font-weight: 800;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.v33-hero p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.v33-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.v33-stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    padding: 16px 14px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.v33-stat-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.v33-stat-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    margin: 0 auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.v33-stat-value {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+}
+
+.v33-stat-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+}
+
+.v33-panel {
+    background: var(--surface);
+    border: 1px solid var(--border-light);
+    border-radius: 18px;
+    padding: 18px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow-sm);
+}
+
+.v33-panel-title {
+    margin: 0 0 14px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.v33-panel-title i {
+    color: var(--primary);
+}
+
+.v33-form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.v33-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.v33-field label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-secondary);
+}
+
+.v33-input,
+.v33-select,
+.v33-textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--input-bg, var(--surface));
+    color: var(--text-primary);
+    font-family: var(--font-primary);
+    font-size: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    box-sizing: border-box;
+}
+
+.v33-textarea {
+    min-height: 88px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.v33-input:focus,
+.v33-select:focus,
+.v33-textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.14);
+}
+
+/* ============================================================
+ * PROGRESS BARS & CHIPS
+ * ============================================================ */
+
+.v33-progress-track {
+    width: 100%;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--surface-variant);
+    overflow: hidden;
+    border: 1px solid var(--border-light);
+}
+
+.v33-progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--primary-gradient);
+    transition: width 0.35s ease;
+}
+
+.v33-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.v33-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-variant);
+    color: var(--text-primary);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.v33-chip:hover {
+    border-color: var(--primary);
+}
+
+.v33-chip.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+}
+
+.v33-list-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px;
+    border-radius: 14px;
+    background: var(--surface-variant);
+    border: 1px solid var(--border-light);
+    margin-bottom: 10px;
+}
+
+.v33-list-item:last-child {
+    margin-bottom: 0;
+}
+
+.v33-icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    border: 1px solid var(--border-light);
+    background: var(--surface);
+    color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.v33-icon-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.v33-icon-btn.danger:hover {
+    border-color: #F44336;
+    color: #F44336;
+    background: rgba(244, 67, 54, 0.08);
+}
+
+.v33-icon-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+}
+
+.v33-empty {
+    text-align: center;
+    padding: 28px 16px;
+    color: var(--text-tertiary);
+}
+
+.v33-empty i {
+    font-size: 32px;
+    margin-bottom: 10px;
+    opacity: 0.55;
+    display: block;
+}
+
+/* ============================================================
+ * SEGMENTED TABS
+ * ============================================================ */
+
+.v33-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 18px;
+    background: var(--surface-variant);
+    padding: 5px;
+    border-radius: 14px;
+    border: 1px solid var(--border-light);
+}
+
+.v33-tab {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: var(--font-primary);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.v33-tab.active {
+    background: var(--surface);
+    color: var(--primary);
+    box-shadow: var(--shadow-sm);
+}
+
+/* ============================================================
+ * BAR CHARTS (PURE CSS)
+ * ============================================================ */
+
+.v33-bar-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 140px;
+    padding: 12px 4px 0;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.v33-bar-col {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+    gap: 4px;
+}
+
+.v33-bar {
+    width: 100%;
+    max-width: 28px;
+    min-height: 4px;
+    border-radius: 6px 6px 0 0;
+    background: var(--primary);
+    transition: height 0.35s ease;
+}
+
+.v33-bar.warn { background: #FF9800; }
+.v33-bar.danger { background: #F44336; }
+.v33-bar.ok { background: #4CAF50; }
+.v33-bar.info { background: #2196F3; }
+.v33-bar.empty { background: var(--border-light); }
+
+.v33-bar-label {
+    font-size: 10px;
+    color: var(--text-tertiary);
+    white-space: nowrap;
+}
+
+.v33-bar-val {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-secondary);
+}
+
+/* ============================================================
+ * EMERGENCY PLAN BOX INSIDE QUICK ACTIONS MODAL
+ * ============================================================ */
+
+.emergency-plan-box {
+    background: var(--surface-variant);
+    border-right: 4px solid #4CAF50;
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    text-align: right;
+    font-size: 13px;
+    line-height: 1.75;
+    color: var(--text-primary);
+}
+
+.emergency-plan-box .plan-label {
+    font-size: 11px;
+    font-weight: 800;
+    color: #2E7D32;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.theme-dark .emergency-plan-box .plan-label {
+    color: #81C784;
+}
+
+/* ============================================================
+ * WATER COUNTER & WELLNESS
+ * ============================================================ */
+
+.v33-water-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin: 12px 0;
+}
+
+.v33-water-circle {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    background: var(--surface);
+    color: var(--text-primary);
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.v33-water-circle:hover {
+    border-color: #2196F3;
+    color: #2196F3;
+}
+
+.v33-water-count {
+    font-size: 32px;
+    font-weight: 800;
+    color: #2196F3;
+    min-width: 90px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.v33-water-cups {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.v33-cup {
+    width: 24px;
+    height: 28px;
+    border-radius: 4px 4px 8px 8px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-variant);
+    transition: all 0.2s ease;
+}
+
+.v33-cup.filled {
+    background: #2196F3;
+    border-color: #1976D2;
+}
+
+/* ============================================================
+ * ALTERNATIVE HABITS CHECKBOX & WEEK DOTS
+ * ============================================================ */
+
+.v33-check-circle {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    background: var(--surface);
+    color: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.v33-check-circle.done {
+    background: #4CAF50;
+    border-color: #4CAF50;
+    color: #FFFFFF;
+}
+
+.v33-week-dots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.v33-week-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border-light);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-tertiary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.v33-week-dot.done {
+    background: #4CAF50;
+    border-color: #4CAF50;
+    color: #FFFFFF;
+}
+
+/* ============================================================
+ * CERTIFICATE PREVIEW
+ * ============================================================ */
+
+.v33-cert-wrap {
+    display: flex;
+    justify-content: center;
+    margin: 14px 0 18px;
+}
+
+.v33-cert-canvas {
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    border-radius: 18px;
+    border: 1px solid var(--border-light);
+    box-shadow: var(--shadow-lg);
+    background: var(--surface);
+}
+
+/* ============================================================
+ * SWITCH TOGGLE (CUSTOMIZE)
+ * ============================================================ */
+
+.v33-toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--surface-variant);
+    border: 1px solid var(--border-light);
+    margin-bottom: 8px;
+}
+
+.v33-toggle-row:last-child {
+    margin-bottom: 0;
+}
+
+.v33-toggle-btn {
+    position: relative;
+    width: 46px;
+    height: 26px;
+    border-radius: 999px;
+    border: none;
+    background: var(--toggle-bg, #D1D5DB);
+    cursor: pointer;
+    transition: background 0.2s ease;
+    flex-shrink: 0;
+}
+
+.v33-toggle-btn::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    transition: transform 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.v33-toggle-btn.on {
+    background: var(--primary);
+}
+
+.v33-toggle-btn.on::after {
+    transform: translateX(-20px);
+}
+
+/* ============================================================
+ * REPORT & PRINT STYLES
+ * ============================================================ */
+
+.v33-report-header {
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.v33-report-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.v33-report-table th,
+.v33-report-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border-light);
+    text-align: right;
+}
+
+.v33-report-table th {
+    color: var(--text-secondary);
+    font-weight: 700;
+    background: var(--surface-variant);
+}
+
+@media print {
+    body {
+        background: #FFFFFF !important;
+        color: #1A1C1E !important;
+    }
+
+    #sidebar,
+    #bottom-nav,
+    .quick-actions-container,
+    .quick-actions-overlay,
+    .back-button,
+    #toast-container,
+    #xp-bar-container,
+    .v33-no-print {
+        display: none !important;
+    }
+
+    #main-content {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .v33-panel,
+    .v33-stat-card {
+        box-shadow: none !important;
+        border: 1px solid #D1D5DB !important;
+        break-inside: avoid;
+        background: #FFFFFF !important;
+        color: #1A1C1E !important;
+    }
+}
+
+/* ============================================================
+ * DARK MODE TUNING
+ * ============================================================ */
+
+.theme-dark .v33-stat-card,
+.theme-dark .v33-panel {
+    background: var(--surface);
+    border-color: var(--border);
+}
+
+.theme-dark .v33-list-item,
+.theme-dark .v33-toggle-row {
+    background: var(--surface-variant);
+    border-color: var(--border);
+}
+
+.theme-dark .v33-input,
+.theme-dark .v33-select,
+.theme-dark .v33-textarea {
+    background: var(--input-bg, #2A2A2A);
+    border-color: var(--border);
+    color: var(--text-primary);
+}

@@ -39,7 +39,16 @@ class Router {
         'relapse-analysis',
         '21-day',
         'menstrual-cycle-women',
-        'hormonal-wellness-men'
+        'hormonal-wellness-men',
+        'savings',
+        'emergency-plan',
+        'urge-tracker',
+        'certificates',
+        'wellness-tracker',
+        'report',
+        'evening-review',
+        'alternative-habits',
+        'customize-home'
     ];
 
     // Page cache storage.
@@ -73,7 +82,16 @@ class Router {
         // It is harmless if the render function is not loaded yet.
         forgetfulness: 'renderForgetfulnessPage',
         'menstrual-cycle-women': 'renderMenstrualCyclePage',
-        'hormonal-wellness-men': 'renderHormonalWellnessPage'
+        'hormonal-wellness-men': 'renderHormonalWellnessPage',
+        savings: 'renderSavingsPage',
+        'emergency-plan': 'renderEmergencyPlanPage',
+        'urge-tracker': 'renderUrgeTrackerPage',
+        certificates: 'renderCertificatesPage',
+        'wellness-tracker': 'renderWellnessTrackerPage',
+        report: 'renderReportPage',
+        'evening-review': 'renderEveningReviewPage',
+        'alternative-habits': 'renderAlternativeHabitsPage',
+        'customize-home': 'renderCustomizeHomePage'
     };
 
 
@@ -259,31 +277,39 @@ class Router {
             // History management
             if (historyMode === 'push') {
                 const nextIndex = previousIndex + 1;
-                window.history.pushState(
-                    {
-                        __taeafiRouter: true,
-                        page,
-                        previous: previousPage,
-                        index: nextIndex
-                    },
-                    '',
-                    `#${page}`
-                );
+                try {
+                    window.history.pushState(
+                        {
+                            __taeafiRouter: true,
+                            page,
+                            previous: previousPage,
+                            index: nextIndex
+                        },
+                        '',
+                        `#${page}`
+                    );
+                } catch (e) {
+                    try { window.location.hash = `#${page}`; } catch (_) {}
+                }
 
                 this.#historyIndex = nextIndex;
             }
 
             else if (historyMode === 'replace') {
-                window.history.replaceState(
-                    {
-                        __taeafiRouter: true,
-                        page,
-                        previous: previousPage,
-                        index: previousIndex
-                    },
-                    '',
-                    `#${page}`
-                );
+                try {
+                    window.history.replaceState(
+                        {
+                            __taeafiRouter: true,
+                            page,
+                            previous: previousPage,
+                            index: previousIndex
+                        },
+                        '',
+                        `#${page}`
+                    );
+                } catch (e) {
+                    try { window.location.hash = `#${page}`; } catch (_) {}
+                }
             }
 
             // For historyMode=pop, the browser already changed history.state.
@@ -315,14 +341,63 @@ class Router {
                 const renderFunction = this.#pages[page];
 
                 if (typeof window[renderFunction] !== 'function') {
+                    const dynamicScriptMap = {
+                        savings: './pages/savings.js',
+                        'emergency-plan': './pages/emergency-plan.js',
+                        'urge-tracker': './pages/urge-tracker.js',
+                        certificates: './pages/certificates.js',
+                        'wellness-tracker': './pages/wellness-tracker.js',
+                        report: './pages/report.js',
+                        'evening-review': './pages/evening-review.js',
+                        'alternative-habits': './pages/alternative-habits.js',
+                        'customize-home': './pages/customize-home.js'
+                    };
+
+                    const scriptUrl = dynamicScriptMap[page];
+                    if (scriptUrl && !document.querySelector(`script[data-lazy-page="${page}"]`)) {
+                        const s = document.createElement('script');
+                        s.src = `${scriptUrl}?v=3.3.5&_t=${Date.now()}`;
+                        s.dataset.lazyPage = page;
+                        s.onload = () => {
+                            if (typeof window[renderFunction] === 'function') {
+                                mainContent.innerHTML = '';
+                                window[renderFunction]();
+                                if (page !== 'home' && page !== 'habit-detail') {
+                                    const c = mainContent.querySelector('.animate-fade-in') || mainContent.querySelector('.page-container') || mainContent.firstElementChild;
+                                    if (c) this.#addBackButton(c);
+                                }
+                                mainContent.scrollTop = 0;
+                                this.#playTransition(mainContent, direction);
+                            } else {
+                                console.error(`Render function "${renderFunction}" still missing after dynamic load.`);
+                                if (typeof showToast === 'function') {
+                                    showToast('تعذّر فتح الصفحة، يرجى إعادة تحميل التطبيق');
+                                }
+                            }
+                        };
+                        s.onerror = () => {
+                            console.error(`Failed to dynamically load ${scriptUrl}`);
+                            if (typeof showToast === 'function') {
+                                showToast('تعذّر تحميل ملف الصفحة، تحقق من الاتصال وأعد المحاولة');
+                            }
+                        };
+                        document.body.appendChild(s);
+                        mainContent.innerHTML = '<div style="text-align:center;padding:48px 16px;color:var(--text-secondary);"><i class="fas fa-spinner fa-spin" style="font-size:28px;color:var(--primary);margin-bottom:12px;display:block;"></i>جاري تحميل الأداة...</div>';
+                        return true;
+                    }
+
                     console.error(`Render function "${renderFunction}" not found.`);
+                    if (typeof showToast === 'function') {
+                        showToast('تعذّر فتح الصفحة، يرجى إعادة تحميل التطبيق');
+                    }
 
                     // Restore the previous logical state if rendering failed.
                     this.#currentPage = previousPage;
                     this.#historyIndex = previousIndex;
+                    this.#updateNavState(previousPage);
 
                     if (historyMode === 'push') {
-                        window.history.back();
+                        try { window.history.back(); } catch (_) {}
                     }
 
                     return false;
@@ -682,5 +757,3 @@ if (document.readyState === 'loading') {
 } else {
     Router.init();
 }
-
-// #noCachePages

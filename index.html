@@ -16,6 +16,10 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="تعافي">
     <meta name="description" content="منصة تعافي - توعية وإرشاد ودعم نفسي للتخلص من العادات الضارة">
+    <meta property="og:title" content="تعافي - منصة التوعية والإرشاد">
+    <meta property="og:description" content="منصة عربية للتوعية والإرشاد والتعافي من العادات غير الصحية ومتابعة التقدم اليومي.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="application-name" content="تعافي">
     <meta name="format-detection" content="telephone=no">
     <meta name="mobile-web-app-capable" content="yes">
@@ -38,21 +42,20 @@
     <link rel="stylesheet" href="css/variables.css">
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/typography.css">
-    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/components.css?v=3.3.4">
     <link rel="stylesheet" href="css/mobile.css">
     <link rel="stylesheet" href="css/tablet.css">
     <link rel="stylesheet" href="css/desktop.css">
     <link rel="stylesheet" href="css/utilities.css">
     <link rel="stylesheet" href="css/themes.css">
-    <link rel="stylesheet" href="css/liquid-glass.css">
     <link rel="stylesheet" href="css/multi-habit.css">
     <link rel="stylesheet" href="css/welcome.css">
-    <link rel="stylesheet" href="css/quick-actions.css">
     <link rel="stylesheet" href="css/quick-actions.css">
     <link rel="stylesheet" href="css/xp-bar.css">
     <link rel="stylesheet" href="css/tasbih.css">
     <link rel="stylesheet" href="css/menstrual-cycle-women.css">
     <link rel="stylesheet" href="css/hormonal-wellness-men.css">
+    <link rel="stylesheet" href="css/v33-features.css?v=3.3.5">
     
     <link rel="manifest" href="manifest.json">
     <!--OneSignal Keys & IDs-->
@@ -530,7 +533,7 @@
             </nav>
             
             <div class="sidebar-footer">
-                <p>نسخة 3.1.2</p>
+                <p>نسخة 3.3.0</p>
                 <p>.Copyright © 2026, lnc</p>
                 <P>.Mohammed Al-Baqer</p>
                 <p>.All rights reserved</p>
@@ -594,7 +597,7 @@
     <script src="js/permissions.js"></script>
     <script src="js/notifications.js"></script>
     <script src="js/counter.js"></script>
-    <script src="js/router.js"></script>
+    <script src="js/router.js?v=3.3.5"></script>
     <script src="data/content.js"></script>
     <script src="data/adhkar.js"></script>
     <script src="data/achievements.js"></script>
@@ -603,19 +606,19 @@
     <script src="data/nutrition.js"></script>
     <script src="data/exercises.js"></script>
     <script src="data/food-conflicts.js"></script>
-    <script src="pages/welcome.js"></script>
-    <script src="pages/home.js"></script>
+    <script src="pages/welcome.js?v=3.3.4"></script>
+    <script src="pages/home.js?v=3.3.4"></script>
     <script src="pages/Forgetfulness.js"></script>
     <script src="pages/habits.js"></script>
     <script src="pages/habit-deep-dive.js"></script>
-    <script src="pages/habit-detail.js"></script>
+    <script src="pages/habit-detail.js?v=3.3.4"></script>
     <script src="pages/spiritual.js"></script>
     <script src="pages/tasbih.js"></script>
     <script src="pages/recovery.js"></script>
     <script src="js/multi-habit-recovery.js"></script>
     <script src="js/habit-controls.js"></script>
     <script src="pages/policies.js"></script>
-    <script src="pages/settings.js"></script>
+    <script src="pages/settings.js?v=3.3.4"></script>
     <script src="pages/menstrual-cycle-women.js"></script>
     <script src="pages/hormonal-wellness-men.js"></script>
     <script src="pages/stats.js"></script>
@@ -632,34 +635,37 @@
     <script src="data/relapse-analysis.js"></script>
     <script src="pages/relapse-analysis.js"></script>
     <script src="pages/21-day.js"></script>
+    <script src="pages/savings.js?v=3.3.5"></script>
+    <script src="pages/emergency-plan.js?v=3.3.5"></script>
+    <script src="pages/urge-tracker.js?v=3.3.5"></script>
+    <script src="pages/certificates.js?v=3.3.5"></script>
+    <script src="pages/wellness-tracker.js?v=3.3.5"></script>
+    <script src="pages/report.js?v=3.3.5"></script>
+    <script src="pages/evening-review.js?v=3.3.5"></script>
+    <script src="pages/alternative-habits.js?v=3.3.5"></script>
+    <script src="pages/customize-home.js?v=3.3.5"></script>
     <script src="js/smart-notifications.js"></script>
     <script src="js/search.js"></script>
-    <script src="js/backup.js"></script>
-    <script src="js/quick-actions.js"></script>
+    <script src="js/backup.js?v=3.3.4"></script>
+    <script src="js/quick-actions.js?v=3.3.4"></script>
     <script src="js/app-lock.js"></script>
     <script src="js/themes.js"></script>
-    <script src="js/xp-system.js"></script>
+    <script src="js/xp-system.js?v=3.3.4"></script>
     <script src="js/xp-bar.js"></script>
     <script src="js/user-manager.js"></script>
     <script src="js/optimization.js"></script>
-    <script src="js/app.js"></script>
+    <script src="js/app.js?v=3.3.4"></script>
     
 <script>
-    (async function() {
-        await Optimization.init();
-        Optimization.memoryPoolInit(1024 * 1024); // 1MB
-        const recoveryData = [1,1,1,2,2,3,3,3,3,4,5,5];
-        const compressed = Optimization.compressRLE(recoveryData);
-        console.log('Compressed:', compressed); // [1,3,2,2,3,4,4,1,5,2]
-        const milestones = [1,3,7,14,30,60,90,180,365];
-        const index = Optimization.binarySearch(milestones, 30);
-        console.log('Milestone at index:', index); // 4
-        const progressStages = Optimization.calculateMilestones(45);
-        console.log('Progress stages:', progressStages); // 5
-        Optimization.cacheInit(1000);
-        Optimization.cachePut(1, 'أول يوم في رحلة التعافي');
-        const msg = Optimization.cacheGet(1);
-        console.log('Cached message:', msg);
+    (function() {
+        var opt = window.TaeafiWASM;
+        if (!opt) return;
+        if (typeof opt.init === 'function') opt.init();
+        if (typeof opt.memInit === 'function') opt.memInit(1024); // 1MB
+        if (typeof opt.cacheInit === 'function') {
+            opt.cacheInit(1000);
+            opt.cachePut(1, 'أول يوم في رحلة التعافي');
+        }
     })();
 </script>
 
@@ -691,6 +697,7 @@
             window.addEventListener('load', function () {
                 navigator.serviceWorker.register('./service-worker.js', { scope: './' })
                     .then(function (registration) {
+                        registration.update();
                         console.log('Contact was made with service-worker.js:', registration.scope);
                     })
                     .catch(function (error) {
@@ -702,5 +709,3 @@
 </script>
 </body>
 </html>
-
-<div id="welcome-screen" class="welcome-screen hidden"></div>

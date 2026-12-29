@@ -24,7 +24,12 @@ var XPSystem = {
         dua_read:        { xp: 10,  label: 'قراءة دعاء' },
         streak_7:        { xp: 150, label: '7 أيام متتالية' },
         streak_30:       { xp: 500, label: '30 يوم متتالي' },
-        achievement:     { xp: 200, label: 'إنجاز جديد' }
+        achievement:     { xp: 200, label: 'إنجاز جديد' },
+        evening_review:  { xp: 25,  label: 'مراجعة المساء' },
+        urge_resisted:   { xp: 20,  label: 'مقاومة موجة رغبة' },
+        daily_wellness:  { xp: 15,  label: 'متابعة النوم والماء' },
+        alt_habit_done:  { xp: 15,  label: 'إنجاز عادة بديلة' },
+        emergency_plan:  { xp: 30,  label: 'إعداد خطة الطوارئ' }
     },
 
     levels: [

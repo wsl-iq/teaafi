@@ -201,12 +201,25 @@ function switchGenderView(gender, habitType) {
 }
 
 function startRecoveryJourney(habitType) {
-    if (confirm('هل أنت متأكد من بدء رحلة التعافي؟ سيتم تسجيل تاريخ اليوم كبداية لرحلتك.')) {
+    var startNow = function () {
         RecoveryCounter.startRecovery(habitType);
         showToast('تم بدء رحلة التعافي بنجاح');
-        
-        setTimeout(() => {
+        setTimeout(function () {
             navigateTo('recovery');
         }, 500);
+    };
+
+    if (typeof window.taeafiConfirm === 'function') {
+        window.taeafiConfirm({
+            title: 'بدء رحلة التعافي',
+            message: 'هل أنت متأكد من بدء رحلة التعافي؟ سيتم تسجيل تاريخ اليوم كبداية لرحلتك.',
+            type: 'info',
+            confirmText: 'ابدأ الآن',
+            cancelText: 'إلغاء'
+        }).then(function (ok) {
+            if (ok) startNow();
+        });
+    } else {
+        startNow();
     }
 }
