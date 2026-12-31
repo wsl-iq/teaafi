@@ -668,3 +668,208 @@
     border-color: var(--border);
     color: var(--text-primary);
 }
+
+/* ============================================================
+ * MOBILE MODALS SIZING FIX (PHONES ONLY <= 767px)
+ * ============================================================ */
+
+@media (max-width: 767px) {
+    .modal-overlay,
+    .action-confirm-modal,
+    .emergency-modal,
+    .relapse-analysis-modal {
+        padding: 12px !important;
+        padding-top: max(12px, env(safe-area-inset-top)) !important;
+        padding-bottom: max(12px, env(safe-area-inset-bottom)) !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+        align-items: safe center !important;
+    }
+
+    .modal-container,
+    .action-confirm-card,
+    .emergency-card,
+    .relapse-analysis-card {
+        width: 100% !important;
+        max-width: calc(100vw - 24px) !important;
+        max-height: 92dvh !important;
+        padding: 22px 18px !important;
+        border-radius: 22px !important;
+        overflow-y: auto !important;
+        margin: auto !important;
+        box-sizing: border-box !important;
+    }
+
+    .modal-container .color-picker {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .modal-container .color-picker-sv {
+        height: 165px !important;
+    }
+
+    .modal-container .color-picker-hue {
+        height: 16px;
+    }
+
+    .modal-container .color-picker-preset {
+        width: 28px !important;
+        height: 28px !important;
+    }
+
+    .modal-container .modal-actions,
+    .action-confirm-card .action-confirm-actions {
+        gap: 10px;
+    }
+
+    .modal-container .btn,
+    .action-confirm-card .btn,
+    .emergency-card .btn {
+        min-height: 44px;
+    }
+}
+
+/* ============================================================
+ * APP-WIDE TRANSITION ANIMATIONS (v3.3.6)
+ * ============================================================ */
+
+@keyframes taeafiBackdropIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes taeafiModalPopIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.94);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes taeafiCardFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes taeafiNavIconPop {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.18) translateY(-2px); }
+    100% { transform: scale(1); }
+}
+
+/* Modal entrances */
+.modal-overlay {
+    animation: taeafiBackdropIn 220ms ease-out both;
+}
+
+.modal-container {
+    animation: taeafiModalPopIn 300ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+
+.action-confirm-modal,
+.emergency-modal,
+.relapse-analysis-modal {
+    animation: taeafiBackdropIn 220ms ease-out both;
+}
+
+.action-confirm-card,
+.emergency-card,
+.relapse-analysis-card {
+    animation: taeafiModalPopIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Smooth page sections and card entrances */
+#main-content.taeafi-page-transition-forward .cards-grid > .card,
+#main-content.taeafi-page-transition-forward .settings-group,
+#main-content.taeafi-page-transition-forward .v33-panel,
+#main-content.taeafi-page-transition-forward .v33-stat-card {
+    animation: taeafiCardFadeUp 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+#main-content.taeafi-page-transition-forward .cards-grid > .card:nth-child(2),
+#main-content.taeafi-page-transition-forward .settings-group:nth-child(2),
+#main-content.taeafi-page-transition-forward .v33-panel:nth-child(2) {
+    animation-delay: 40ms;
+}
+
+#main-content.taeafi-page-transition-forward .cards-grid > .card:nth-child(3),
+#main-content.taeafi-page-transition-forward .settings-group:nth-child(3),
+#main-content.taeafi-page-transition-forward .v33-panel:nth-child(3) {
+    animation-delay: 75ms;
+}
+
+#main-content.taeafi-page-transition-forward .cards-grid > .card:nth-child(4),
+#main-content.taeafi-page-transition-forward .settings-group:nth-child(4),
+#main-content.taeafi-page-transition-forward .v33-panel:nth-child(4) {
+    animation-delay: 110ms;
+}
+
+#main-content.taeafi-page-transition-forward .cards-grid > .card:nth-child(n+5),
+#main-content.taeafi-page-transition-forward .settings-group:nth-child(n+5),
+#main-content.taeafi-page-transition-forward .v33-panel:nth-child(n+5) {
+    animation-delay: 140ms;
+}
+
+/* Prevent horizontal scrollbar flicker during page slide */
+#app,
+#main-content {
+    overflow-x: hidden;
+}
+
+/* Smooth tactile transitions on interactive elements */
+.card,
+.settings-item,
+.v33-stat-card,
+.v33-chip,
+.btn,
+.nav-link,
+.nav-item {
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                background-color 200ms ease,
+                border-color 200ms ease,
+                box-shadow 200ms ease,
+                color 180ms ease;
+}
+
+.card:active,
+.settings-item:active,
+.v33-chip:active,
+.btn:active {
+    transform: scale(0.975);
+}
+
+.nav-item.active i,
+.nav-link.active i {
+    animation: taeafiNavIconPop 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .modal-overlay,
+    .modal-container,
+    .action-confirm-modal,
+    .action-confirm-card,
+    .emergency-modal,
+    .emergency-card,
+    .relapse-analysis-modal,
+    .relapse-analysis-card,
+    #main-content.taeafi-page-transition-forward .cards-grid > .card,
+    #main-content.taeafi-page-transition-forward .settings-group,
+    #main-content.taeafi-page-transition-forward .v33-panel,
+    #main-content.taeafi-page-transition-forward .v33-stat-card,
+    .nav-item.active i,
+    .nav-link.active i {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+

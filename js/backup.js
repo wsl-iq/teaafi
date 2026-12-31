@@ -6,7 +6,7 @@
  * File   : backup.js
  * Type   : JavaScript
  *
- * v3.3.0 — WebView/APK compatibility:
+ * v3.2.2 — WebView/APK compatibility:
  *   - Copy-to-clipboard backup (works everywhere)
  *   - Paste-from-clipboard restore
  *   - Auto-detect WebView and hide file-export if unsupported
@@ -252,7 +252,7 @@ var BackupManager = {
                 '<div style="text-align: center; font-size: 11px; color: var(--text-tertiary); margin: 8px 0;">— أو —</div>' +
 
                 '<label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">الصق النص هنا:</label>' +
-                '<textarea id="bk-paste-area" placeholder=\'{"version":"3.3.0",...}\' ' +
+                '<textarea id="bk-paste-area" placeholder=\'{"version":"3.2.2",...}\' ' +
                           'style="width:100%; min-height:100px; padding:10px; border-radius:10px; border:2px solid var(--border); background:var(--input-bg); color:var(--text-primary); font-family: monospace; font-size: 11px; resize: vertical; direction: ltr; text-align: left;"></textarea>' +
 
                 '<div style="display: flex; gap: 10px; margin-top: 16px;">' +
@@ -316,7 +316,7 @@ var BackupManager = {
     },
 
     /*
-     * COPY BACKUP TO CLIPBOARD (v3.3.0 — WebView-safe)
+     * COPY BACKUP TO CLIPBOARD (v3.2.2 — WebView-safe)
      **/
 
     copyBackupToClipboard: function () {

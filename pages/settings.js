@@ -15,7 +15,7 @@
  * Default fallback version (must match the current release)
  */
 
-let ApplicationVersion = '3.3.0';
+let ApplicationVersion = '3.3.1';
 
 (function loadAppVersionFromFile() {
     try {

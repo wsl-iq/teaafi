@@ -460,32 +460,34 @@ class Router {
         style.id = 'taeafi-router-transition-style';
         style.textContent = `
             #main-content.taeafi-page-transition-forward {
-                animation: taeafiPageEnterForward 220ms ease-out both;
+                animation: taeafiPageEnterForward 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+                will-change: transform, opacity;
             }
 
             #main-content.taeafi-page-transition-back {
-                animation: taeafiPageEnterBack 220ms ease-out both;
+                animation: taeafiPageEnterBack 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+                will-change: transform, opacity;
             }
 
             @keyframes taeafiPageEnterForward {
                 from {
                     opacity: 0;
-                    transform: translateX(7px);
+                    transform: translateX(-22px) scale(0.985);
                 }
                 to {
                     opacity: 1;
-                    transform: translateX(0);
+                    transform: translateX(0) scale(1);
                 }
             }
 
             @keyframes taeafiPageEnterBack {
                 from {
                     opacity: 0;
-                    transform: translateX(-7px);
+                    transform: translateX(22px) scale(0.985);
                 }
                 to {
                     opacity: 1;
-                    transform: translateX(0);
+                    transform: translateX(0) scale(1);
                 }
             }
 
@@ -514,7 +516,10 @@ class Router {
         void mainContent.offsetWidth;
         mainContent.classList.add(className);
 
+        let cleaned = false;
         const cleanup = () => {
+            if (cleaned) return;
+            cleaned = true;
             mainContent.classList.remove(className);
         };
 
@@ -523,6 +528,7 @@ class Router {
             cleanup,
             { once: true }
         );
+        setTimeout(cleanup, 480);
     }
 
     // Habit detail navigation
@@ -757,3 +763,5 @@ if (document.readyState === 'loading') {
 } else {
     Router.init();
 }
+
+// #noCachePages

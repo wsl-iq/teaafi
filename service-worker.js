@@ -1,7 +1,7 @@
 /**
  * Taeafi Service Worker — Full Offline App Shell Caching
  */
-const CACHE_NAME = 'taeafi-offline-v3.3.5';
+const CACHE_NAME = 'taeafi-offline-v3.3.1';
 
 const APP_SHELL = [
     './',

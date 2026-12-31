@@ -23,7 +23,7 @@ function splashLoadVersion() {
     function normalizeVersion(raw) {
         var v = String(raw || '').trim();
 
-        // Support JSON: {"version":"3.3.0"}
+        // Support JSON: {"version":"3.0.1"}
         try {
             var parsed = JSON.parse(v);
             if (parsed && parsed.version) v = String(parsed.version).trim();
@@ -39,10 +39,10 @@ function splashLoadVersion() {
 
     function applyVersion(v) {
         if (!v) {
-            versionEl.textContent = 'الإصدار v3.3.0'; // fallback
+            versionEl.textContent = 'الإصدار v3.0.1';
             return;
         }
-        // "الإصدار v3.3.0" — same Arabic numerals, RTL handled by CSS
+        // "الإصدار v3.0.1" — same Arabic numerals, RTL handled by CSS
         versionEl.textContent = 'الإصدار v' + v;
     }
 

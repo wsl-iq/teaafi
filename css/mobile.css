@@ -83,8 +83,23 @@ Developer: Mohammed Al-Baqer
     h2 { font-size: var(--text-xl); }
     h3 { font-size: var(--text-lg); }
 
+    .modal-overlay {
+        padding: 12px;
+        padding-top: max(12px, env(safe-area-inset-top));
+        padding-bottom: max(12px, env(safe-area-inset-bottom));
+        align-items: center;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
     .modal-container {
-        padding: var(--space-6);
+        width: 100% !important;
+        max-width: calc(100vw - 24px) !important;
+        max-height: 92dvh !important;
+        padding: 22px 18px !important;
+        border-radius: 22px !important;
+        overflow-y: auto !important;
+        margin: auto;
     }
 
     .spiritual-card {
